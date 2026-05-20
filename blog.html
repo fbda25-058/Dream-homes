@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - Dream Homes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Dream Homes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about us.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Our Blog</h1>
+    <p>Latest real estate tips & insights</p>
+  </div>
+</section>
+
+<section class="container py-4">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <input type="text" id="searchBlog" class="form-control" placeholder="Search articles...">
+    </div>
+    <div class="col-md-6">
+      <select id="categoryFilter" class="form-select">
+        <option value="all">All Categories</option>
+        <option value="buying">Buying</option>
+        <option value="selling">Selling</option>
+        <option value="tips">Tips</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row" id="blogContainer"></div>
+</section>
+
+<div class="modal fade" id="blogModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-3">
+  <p>&copy; 2026 Dream Homes</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const posts = [
+    {
+      title: "Tips for First-Time Home Buyers",
+      category: "buying",
+      content: "Buying your first home can be overwhelming. Start by setting a budget, exploring neighborhoods, and consulting experts.",
+      img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa"
+    },
+    {
+      title: "How to Sell Your Property Fast",
+      category: "selling",
+      content: "To sell quickly, price your home competitively, stage it well, and market it effectively online.",
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+    },
+    {
+      title: "Real Estate Investment Tips",
+      category: "tips",
+      content: "Investing in real estate requires research, patience, and understanding market trends.",
+      img: "https://images.unsplash.com/photo-1505691938895-1758d7feb511"
+    }
+  ];
+
+  function displayPosts(list) {
+    const container = document.getElementById('blogContainer');
+    container.innerHTML = '';
+
+    list.forEach(post => {
+      const col = document.createElement('div');
+      col.className = 'col-md-4 mb-4';
+
+      col.innerHTML = `
+        <div class="card h-100">
+          <img src="${post.img}" class="card-img-top">
+          <div class="card-body">
+            <h5>${post.title}</h5>
+            <p class="text-muted text-capitalize">${post.category}</p>
+            <button class="btn btn-primary" onclick="openPost('${post.title}')">Read More</button>
+          </div>
+        </div>
+      `;
+
+      container.appendChild(col);
+    });
+  }
+
+  function filterPosts() {
+    const search = document.getElementById('searchBlog').value.toLowerCase();
+    const category = document.getElementById('categoryFilter').value;
+
+    let filtered = posts.filter(p => p.title.toLowerCase().includes(search));
+
+    if (category !== 'all') {
+      filtered = filtered.filter(p => p.category === category);
+    }
+
+    displayPosts(filtered);
+  }
+
+  function openPost(title) {
+    const post = posts.find(p => p.title === title);
+    document.getElementById('modalTitle').innerText = post.title;
+    document.getElementById('modalContent').innerText = post.content;
+
+    const modal = new bootstrap.Modal(document.getElementById('blogModal'));
+    modal.show();
+  }
+
+  document.getElementById('searchBlog').addEventListener('input', filterPosts);
+  document.getElementById('categoryFilter').addEventListener('change', filterPosts);
+
+  document.addEventListener('DOMContentLoaded', () => displayPosts(posts));
+</script>
+
+</body>
+</html>

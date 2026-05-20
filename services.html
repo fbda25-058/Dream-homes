@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services - Dream Homes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Dream Homes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about us.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Our Services</h1>
+    <p>We provide top-notch real estate solutions</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <h2>What We Offer</h2>
+    <p class="text-muted">Helping you buy, sell, and rent properties</p>
+  </div>
+
+  <div class="row g-4" id="services-container">
+  
+  </div>
+</section>
+
+<section class="bg-primary text-white text-center py-5">
+  <h3>Need Help Finding a Property?</h3>
+  <p>Contact our experts today</p>
+  <button class="btn btn-light" onclick="showAlert()">Get Started</button>
+</section>
+
+<footer class="bg-dark text-white text-center py-3">
+  <p>&copy; 2026 Dream Homes</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const services = [
+    {
+      title: "Property Buying",
+      description: "We help you find and purchase your dream home easily.",
+       
+  
+    
+    },
+    {
+      title: "Property Selling",
+      description: "Get the best value for your property with our expert agents.",
+      
+    
+    },
+    {
+      title: "Property Rental",
+      description: "Find rental homes that suit your lifestyle and budget.",
+    
+      
+    },
+    {
+      title: "Property Management",
+      description: "We manage your property so you don't have to worry.",
+
+    
+    },
+    {
+      title: "Consultation",
+      description: "Expert real estate advice tailored to your needs.",
+    
+    
+    },
+    {
+      title: "Legal Assistance",
+      description: "We guide you through all legal processes smoothly.",
+    
+    
+    }
+  ];
+
+  function loadServices() {
+    const container = document.getElementById('services-container');
+
+    services.forEach(service => {
+      const col = document.createElement('div');
+      col.className = 'col-md-4';
+
+      col.innerHTML = `
+        <div class="card service-card text-center p-4">
+          <div class="icon">${service.icon}</div>
+          <h5>${service.title}</h5>
+          <p class="text-muted">${service.description}</p>
+        </div>
+      `;
+
+      container.appendChild(col);
+    });
+  }
+
+  function showAlert() {
+    alert("Our team will contact you shortly!");
+  }
+
+  document.addEventListener('DOMContentLoaded', loadServices);
+</script>
+
+</body>
+</html>
